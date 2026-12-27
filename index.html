@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АРТАСИМВОЛ — Арт-бренд, картины, одежда, смыслы</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #66666e;
+    --accent: #0077FF;
+    --accent-hover: #005fcc;
+    --gold: #c59d5f;
+    --border: #e6e4dd;
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--gold);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 6px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .hero {
+    max-width: 1360px;
+    margin: 32px auto 16px;
+    padding: 56px 24px;
+    background: linear-gradient(135deg, #1f1f24 0%, #2c2a35 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+  }
+
+  .hero p {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    color: #d4d4dc;
+    font-size: 17px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--text);
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--text);
+    color: #ffffff;
+  }
+
+  section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 44px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 1200px) {
+    .grid-5 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .grid-5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid-5 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 170px;
+    background: #efede6;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .values-box {
+    background: #fffdf7;
+    border: 1px solid #eadfc8;
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .watch-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--surface);
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  footer {
+    background: #1c1c1e;
+    color: #a1a1aa;
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+
+  footer a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">АРТА<span>СИМВОЛ</span></a>
+      <nav>
+        <a href="#about">О бренде</a>
+        <a href="#news">Новости</a>
+        <a href="#buy">Купить</a>
+        <a href="#paintings">Картины</a>
+        <a href="#tshirts">Футболки</a>
+        <a href="#watch">Смотреть</a>
+        <a href="#joy">Радость</a>
+        <a href="#love">Любовь</a>
+        <a href="#letter">Письмо автору</a>
+        <a href="#ads">Реклама</a>
+        <a href="#coop">Сотрудничество</a>
+        <a href="#articles">Статьи</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>АРТАСИМВОЛ</h1>
+    <p>Авторская живопись, символика образов и дизайнерские вещи, наполненные светом, радостью и любовью.</p>
+    <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn">Перейти в галерею ВКонтакте</a>
+  </div>
+
+  <section id="about">
+    <h2>О бренде</h2>
+    <p><strong>АРТАСИМВОЛ</strong> — творческое пространство и авторский бренд, объединяющий станковую живопись, визуальную символику и предметы гардероба с художественными принтами. Каждая работа создаётся как визуальный знак-оберег, несущий гармонию в интерьер и повседневную жизнь.</p>
+  </section>
+
+  <section id="news">
+    <h2>Новости</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <h3>Новая серия живописи</h3>
+          <p>Представлены новые полотна, посвящённые символике света и внутреннего равновесия.</p>
+        </div>
+        <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Читать в ВК</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Лимитированный выпуск футболок</h3>
+          <p>Авторские принты перенесены на плотный хлопок премиального качества.</p>
+        </div>
+        <a href="#tshirts" class="btn btn-outline">Смотреть коллекцию</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Выставочные проекты</h3>
+          <p>Анонсы ближайших показов, арт-маркетов и творческих встреч с автором.</p>
+        </div>
+        <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Подробнее</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <h2>Купить</h2>
+    <p>Приобрести оригинальные картины и дизайнерские футболки можно напрямую у автора через официальную страницу ВКонтакте или оформив запрос на сайте.</p>
+    <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn">Оформить заказ в ВК</a>
+  </section>
+
+  <section id="paintings">
+    <h2>Картины</h2>
+    <div class="grid-5" id="paintings-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 1]</div>
+          <h3>Символ Света</h3>
+          <p>Холст, акрил / масло. Авторская работа.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 2]</div>
+          <h3>Гармония Образа</h3>
+          <p>Холст, смешанная техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 3]</div>
+          <h3>Дыхание Времени</h3>
+          <p>Авторская живопись на холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 4]</div>
+          <h3>Золотой Горизонт</h3>
+          <p>Холст, авторская техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 5]</div>
+          <h3>Тишина Утра</h3>
+          <p>Холст, акрил / масло.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 6]</div>
+          <h3>Знак Вдохновения</h3>
+          <p>Холст, смешанная техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 7]</div>
+          <h3>Мелодия Цвета</h3>
+          <p>Авторская живопись на холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 8]</div>
+          <h3>Путь к Себе</h3>
+          <p>Холст, акрил / масло.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 9]</div>
+          <h3>Светлый Берег</h3>
+          <p>Холст, авторская техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 10]</div>
+          <h3>Ритм Вселенной</h3>
+          <p>Холст, смешанная техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 11]</div>
+          <h3>Тёплый Ветер</h3>
+          <p>Авторская живопись на холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 12]</div>
+          <h3>Солнечный Круг</h3>
+          <p>Холст, акрил / масло.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 13]</div>
+          <h3>Зеркало Души</h3>
+          <p>Холст, авторская техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 14]</div>
+          <h3>Символ Радости</h3>
+          <p>Холст, смешанная техника.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 15]</div>
+          <h3>Символ Любви</h3>
+          <p>Авторская живопись на холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Интересно</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tshirts">
+    <h2>Футболки</h2>
+    <div class="grid-5" id="tshirts-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 1]</div>
+          <h3>Футболка «Классика»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 2]</div>
+          <h3>Футболка «Знак Радости»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 3]</div>
+          <h3>Футболка «Знак Любви»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 4]</div>
+          <h3>Футболка «Символ Света»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 5]</div>
+          <h3>Футболка «Гармония»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 6]</div>
+          <h3>Футболка «Вдохновение»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 7]</div>
+          <h3>Футболка «Солнце»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 8]</div>
+          <h3>Футболка «Горизонт»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 9]</div>
+          <h3>Футболка «Образ №9»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 10]</div>
+          <h3>Футболка «Образ №10»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 11]</div>
+          <h3>Футболка «Образ №11»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 12]</div>
+          <h3>Футболка «Образ №12»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 13]</div>
+          <h3>Футболка «Образ №13»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 14]</div>
+          <h3>Футболка «Образ №14»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 15]</div>
+          <h3>Футболка «Образ №15»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Заказать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <h2>Смотреть</h2>
+    <p>Выберите удобную площадку для просмотра полного каталога работ, видеообзоров и эскизов:</p>
+    <div class="watch-links">
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn">1. Галерея ВКонтакте</a>
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">2. Онлайн-портфолио (Сайт 2)</a>
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">3. Арт-каталог (Сайт 3)</a>
+    </div>
+  </section>
+
+  <section id="joy">
+    <h2>Радость</h2>
+    <div class="values-box">
+      <p style="margin:0;">Искусство рождается из состояния светлой радости созидания. В каждом мазке и линии заложен импульс вдохновения, который помогает замедлиться, улыбнуться и увидеть красоту в каждом дне.</p>
+    </div>
+  </section>
+
+  <section id="love">
+    <h2>Любовь</h2>
+    <div class="values-box">
+      <p style="margin:0;">Любовь к миру, человеку и своему делу — главный фундамент бренда <strong>АРТАСИМВОЛ</strong>. Картины и вещи создаются с теплом, чтобы стать искренним подарком себе и близким.</p>
+    </div>
+  </section>
+
+  <section id="letter">
+    <h2>Письмо автору</h2>
+    <p>Напишите сообщение, задайте вопрос о наличии картин, размерах футболок или заказе индивидуальной работы:</p>
+    <form onsubmit="sendLetter(event)">
+      <input type="text" id="senderName" placeholder="Ваше имя" required>
+      <input type="text" id="senderContact" placeholder="Ваш телефон, email или ссылка на ВК" required>
+      <select id="topic">
+        <option value="Покупка картины">Покупка картины</option>
+        <option value="Заказ футболки">Заказ футболки</option>
+        <option value="Сотрудничество / Реклама">Сотрудничество / Реклама</option>
+        <option value="Личное письмо автору">Личное письмо автору</option>
+      </select>
+      <textarea id="messageText" placeholder="Текст вашего сообщения..." required></textarea>
+      <button type="submit" class="btn">Отправить письмо</button>
+    </form>
+  </section>
+
+  <section id="ads">
+    <h2>Реклама</h2>
+    <p>Открыты к информационному партнёрству, публикациям в профильных медиа об искусстве и дизайне, а также взаимному продвижению творческих проектов.</p>
+  </section>
+
+  <section id="coop">
+    <h2>Сотрудничество</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Для дизайнеров интерьера и галерей</h3>
+        <p>Подбор живописи для жилых и общественных пространств, участие в выставках и арт-проектах.</p>
+      </div>
+      <div class="card">
+        <h3>Коллаборации и бренды</h3>
+        <p>Разработка авторских принтов, капсульных коллекций одежды и сувенирной продукции.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles">
+    <h2>Статьи</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <h3>Язык символов в современной живописи</h3>
+          <p>Как цвет, форма и композиция влияют на эмоциональное состояние человека в интерьере.</p>
+        </div>
+        <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Читать статью</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Искусство в повседневном гардеробе</h3>
+          <p>Почему авторский принт превращает обычную футболку в высказывание и талисман.</p>
+        </div>
+        <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Читать статью</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 АРТАСИМВОЛ. Все права защищены.</p>
+    <p>Официальная страница: <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer">vk.ru/artasymbol11</a></p>
+  </footer>
+
+<script>
+function sendLetter(event) {
+  event.preventDefault();
+  const name = document.getElementById('senderName').value;
+  alert('Спасибо, ' + name + '! Сейчас откроется страница ВКонтакте автора, чтобы вы могли отправить сообщение напрямую.');
+  window.open('https://vk.ru/artasymbol11', '_blank');
+}
+</script>
+
+</body>
+</html>
