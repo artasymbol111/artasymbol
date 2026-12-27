@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АРТАСИМВОЛ — Арт-бренд, картины, одежда, смыслы</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #66666e;
+    --scarlet: #FF2400;
+    --scarlet-hover: #d91e00;
+    --accent: #0077FF;
+    --accent-hover: #005fcc;
+    --gold: #c59d5f;
+    --border: #e6e4dd;
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .brand-arta {
+    color: var(--scarlet);
+  }
+
+  .brand-symbol {
+    color: var(--gold);
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 6px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--scarlet);
+  }
+
+  .hero {
+    max-width: 1360px;
+    margin: 32px auto 16px;
+    padding: 56px 24px;
+    background: linear-gradient(135deg, #0a2a6b 0%, #1254b0 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    letter-spacing: 4px;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+  }
+
+  .hero p {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    color: #d7e4fb;
+    font-size: 17px;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .btn:hover {
+    background-color: var(--scarlet);
+    transform: translateY(-2px);
+  }
+
+  .btn-scarlet {
+    background-color: var(--scarlet);
+    color: #ffffff;
+  }
+
+  .btn-scarlet:hover {
+    background-color: var(--scarlet-hover);
+  }
+
+  .btn-gold {
+    background-color: var(--gold);
+    color: #ffffff;
+  }
+
+  .btn-gold:hover {
+    background-color: var(--scarlet);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--text);
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--scarlet);
+    border-color: var(--scarlet);
+    color: #ffffff;
+  }
+
+  section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 44px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 1200px) {
+    .grid-5 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .grid-5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid-5 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 170px;
+    background: #efede6;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .values-box {
+    background: #fffdf7;
+    border: 1px solid #eadfc8;
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .watch-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--surface);
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--scarlet);
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  footer {
+    background: #0a2a6b;
+    color: #a1a1aa;
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+
+  footer a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: var(--scarlet);
+  }
+
+  .cat-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin: -10px 0 20px;
+  }
+
+  .ip-details { margin-top:14px; padding:14px 16px; border:1px solid rgba(255,255,255,0.18); border-radius:10px; font-size:15px; line-height:1.6; }
+    .pay-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0;
+  }
+
+  .pay-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+    .about-tagline { font-size: 1.3em; letter-spacing: 0.06em; color: #8a6d1f; margin-bottom: 0.4em; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo"><span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span></a>
+      <nav>
+        <a href="#about">О бренде</a>
+        <a href="#news">Новости</a>
+        <a href="#buy">Купить</a>
+        <a href="#paintings">Картины</a>
+        <a href="#tshirts">Футболки</a>
+        <a href="#bags">Сумки</a>
+        <a href="#scarves">Платки</a>
+        <a href="#postcards">Открытки</a>
+        <a href="#glass">Предметы</a>
+<a href="#photography">Фотография</a>
+        <a href="#joy">Радость</a>
+        <a href="#love">Любовь</a>
+        <a href="#letter">Письмо</a>
+        <a href="#books">КНИГИ</a>
+        <a href="#articles">Статьи</a>
+        <a href="#coop">Сотрудничество</a>
+        <a href="#masterclasses">Лекции и мастер-классы</a>
+        <a href="#squirrels">Белки</a>
+        <a href="#cats">Коты</a>
+        <a href="#stars">Звёзды</a>
+        <a href="#flowers">Цветы</a>
+        <a href="#photography">Фото</a>
+        <a href="#video">Видео</a>
+        <a href="#photosessions">Фотосессии</a>
+        <a href="#images">Образы</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1><span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span></h1>
+    <p>Авторская живопись, символика образов и дизайнерские вещи, наполненные светом, радостью и любовью.</p>
+    <div class="hero-btns">
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet">Галерея ВКонтакте</a>
+      <a href="https://artnow.ru/ru/gallery/3/62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Галерея на ArtNow.ru</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>О бренде</h2>
+    <p class="about-tagline"><strong><span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span></strong></p>
+    <p><strong><span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span></strong> — творческое пространство и авторский бренд, объединяющий станковую живопись, визуальную символику и предметы гардероба с художественными принтами. Каждая работа создаётся как визуальный знак-оберег, несущий гармонию в интерьер и повседневную жизнь.</p>
+  </section>
+
+  <section id="news">
+    <h2>Новости</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <h3>Новая серия живописи</h3>
+          <p>Представлены новые полотна, посвящённые символике света и внутреннего равновесия.</p>
+        </div>
+        <a href="https://artnow.ru/ru/gallery/3/62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Смотреть на ArtNow</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Лимитированный выпуск футболок</h3>
+          <p>Авторские принты перенесены на плотный хлопок премиального качества.</p>
+        </div>
+        <a href="#tshirts" class="btn btn-outline">Смотреть коллекцию</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Выставочные проекты</h3>
+          <p>Анонсы ближайших показов, арт-маркетов и творческих встреч с автором.</p>
+        </div>
+        <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Подробнее в ВК</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <h2>Купить</h2>
+    <p>Приобрести оригинальные картины и дизайнерские футболки можно напрямую у автора через официальную страницу ВКонтакте или в галерее на ArtNow.ru.</p>
+    <div class="watch-links">
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet">Оформить заказ в ВК</a>
+      <a href="https://artnow.ru/ru/gallery/3/62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Купить на ArtNow.ru</a>
+    </div>
+    <div class="pay-block">
+      <h3>Оплата</h3>
+      <p>Принимаем оплату картами <strong>МИР, Visa, Mastercard, Maestro, UnionPay</strong> — с карт любых банков.</p>
+    <p>Также удобен перевод по номеру телефона или реквизитам из банков:</p>
+    <div class="pay-row">
+      <span class="pay-chip">Сбербанк</span>
+      <span class="pay-chip">ПСБ</span>
+      <span class="pay-chip">ВТБ</span>
+      <span class="pay-chip">Тинькофф (Т-Банк)</span>
+      <span class="pay-chip">Россельхозбанк</span>
+      <span class="pay-chip">Альфа-Банк</span>
+    </div>
+    <p>Также доступна онлайн-оплата через платёжные сервисы:</p>
+    <div class="pay-row">
+      <span class="pay-chip">ЮKassa</span>
+      <span class="pay-chip">Robokassa</span>
+    </div>
+    <p>Оплата с карты любого из перечисленных банков — из приложения, переводом на карту или по QR-коду. Оплата через ЮKassa и Robokassa — по ссылке, которую автор высылает при оформлении заказа.</p>
+    <p>Переводы принимаются на карту <strong>ПСБ</strong> — номер карты указан в реквизитах ниже.</p>
+    <p>Получатель платежей — <strong>ИП «Макарова Т.Л.»</strong></p>
+    <div class="ip-details">
+      <p style="margin:0 0 8px"><strong>Индивидуальный предприниматель Макарова Татьяна Львовна, г. Москва.</strong></p>
+      <p style="margin:0 0 4px">ОГРНИП: 322774600411231</p>
+      <p style="margin:0 0 4px">ИНН: 772576970389</p>
+      <p style="margin:0 0 4px">ОКПО: 2016534133</p>
+      <p style="margin:8px 0 4px"><strong>Карта ПСБ: 5570 7251 1313 5728 — Макарова Татьяна Л.</strong></p>
+      <p style="margin:8px 0 0"><strong>Специальный налоговый режим: НПД</strong> (налог на профессиональный доход, «самозанятость»). Чек об оплате высылается автоматически после платежа.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="paintings">
+    <h2>Картины</h2>
+    <p class="cat-note">Живопись: 15 работ на ArtNow.ru — все в наличии. Плюс авторские работы с Артхива.</p>
+    <div class="grid-5" id="paintings-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 1]</div>
+          <h3>Поэзия цветов и рек</h3>
+          <p>Холст, флюид-арт. Символизм. 2025, 50×40 см.</p>
+        </div>
+        <div>
+          <div class="price">Репродукция — 35 000 ₽</div>
+          <a href="https://artchive.ru/artists/105949~Tat'jana_Makarova/works/734158~Poezija_tsvetov_i_rek" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Смотреть на Артхиве</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 2]</div>
+          <h3>Морские песни</h3>
+          <p>Холст, флюид-арт. Символизм. 15×25 см.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://artchive.ru/artists/105949~Tat'jana_Makarova/works/734198~Morskie_pesni" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Смотреть на Артхиве</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 3]</div>
+          <h3>Диптих «Цветные реки» (2 шт.)</h3>
+          <p>Холст. 25×50 см</p>
+        </div>
+        <div>
+          <div class="price">90 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 4]</div>
+          <h3>Перед Новым годом</h3>
+          <p>Холст. 40×50 см</p>
+        </div>
+        <div>
+          <div class="price">150 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 5]</div>
+          <h3>Монады. Волга. Лето</h3>
+          <p>Холст. 30×40 см</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 6]</div>
+          <h3>Синяя Вселенная</h3>
+          <p>Холст. 30×30 см</p>
+        </div>
+        <div>
+          <div class="price">90 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 7]</div>
+          <h3>Праздник и кот</h3>
+          <p>Холст. 20×20 см</p>
+        </div>
+        <div>
+          <div class="price">70 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 8]</div>
+          <h3>Изумрудный космос</h3>
+          <p>Холст. 30×30 см</p>
+        </div>
+        <div>
+          <div class="price">90 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 9]</div>
+          <h3>Кофе и карамель</h3>
+          <p>Холст. 50×50 см</p>
+        </div>
+        <div>
+          <div class="price">95 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 10]</div>
+          <h3>Идеи</h3>
+          <p>Холст. 30×40 см</p>
+        </div>
+        <div>
+          <div class="price">85 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 11]</div>
+          <h3>Вселенная</h3>
+          <p>Холст. 30×30 см</p>
+        </div>
+        <div>
+          <div class="price">85 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 12]</div>
+          <h3>Праздник</h3>
+          <p>Холст. 20×20 см</p>
+        </div>
+        <div>
+          <div class="price">70 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 13]</div>
+          <h3>Яшма и малахит</h3>
+          <p>Холст. 40×50 см</p>
+        </div>
+        <div>
+          <div class="price">90 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 14]</div>
+          <h3>Голубая лагуна</h3>
+          <p>Холст. 30×40 см</p>
+        </div>
+        <div>
+          <div class="price">75 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 15]</div>
+          <h3>Цветные реки радости. Оранжевый</h3>
+          <p>Холст. 20×25 см</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 16]</div>
+          <h3>Цветные реки радости. Красный</h3>
+          <p>Холст. 20×25 см</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 17]</div>
+          <h3>Розовый ангел на фоне борьбы</h3>
+          <p>Холст. 40×50 см</p>
+        </div>
+        <div>
+          <div class="price">70 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-zhivopis-kartiny-3-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 16]</div>
+          <h3>Влюбленная девушка</h3>
+          <p>Оригинал — авторская живопись. Смотреть и уточнить наличие в ВК.</p>
+        </div>
+        <div>
+          <div class="price">Оригинал — по запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Смотреть в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото картины 17]</div>
+          <h3>Девушка, плывущая в Волге</h3>
+          <p>Доступна в виде принта — печать под заказ.</p>
+        </div>
+        <div>
+          <div class="price">Принт под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphics">
+    <h2>Графика</h2>
+    <p class="cat-note">7 авторских графических работ на ArtNow.ru — все в наличии.</p>
+    <div class="grid-5" id="graphics-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 1]</div>
+          <h3>Фея</h3>
+          <p>Авторская графика. 15×15 см</p>
+        </div>
+        <div>
+          <div class="price">77 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 2]</div>
+          <h3>Создание космических миров</h3>
+          <p>Авторская графика. 30×42 см</p>
+        </div>
+        <div>
+          <div class="price">77 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 3]</div>
+          <h3>Африканский образ. Оригинал</h3>
+          <p>Авторская графика. 20×25 см</p>
+        </div>
+        <div>
+          <div class="price">25 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 4]</div>
+          <h3>Восточная принцесса</h3>
+          <p>Авторская графика. 21×29,7 см</p>
+        </div>
+        <div>
+          <div class="price">50 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 5]</div>
+          <h3>Царевна Лебедь</h3>
+          <p>Авторская графика. 21×29,7 см</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 6]</div>
+          <h3>Мир</h3>
+          <p>Авторская графика. 30×42 см</p>
+        </div>
+        <div>
+          <div class="price">50 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото графики 7]</div>
+          <h3>Сияние вдохновения</h3>
+          <p>Авторская графика. 30×42 см</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-grafika-kartiny-2-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prints">
+    <h2>Принты</h2>
+    <p class="cat-note">Жикле, принты и постеры: на ArtNow.ru у автора всего 24 работ — ниже те, что открылись в каталоге (всё в наличии). Полный каталог — по кнопке на ArtNow.</p>
+    <div class="grid-5" id="prints-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 1]</div>
+          <h3>Природа</h3>
+          <p>Бумага, фломастеры, 2026. Печать на холсте или бумаге.</p>
+        </div>
+        <div>
+          <div class="price">15 000 ₽</div>
+          <a href="https://artnow.ru/avtorskaya-rabota-Priroda-hudozhnik-Makarova-Tatyana-1217466.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 2]</div>
+          <h3>Солнечный мир</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">20 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 3]</div>
+          <h3>Молитва</h3>
+          <p>Холст, акрил, 2022. Печать на холсте или бумаге.</p>
+        </div>
+        <div>
+          <div class="price">45 000 ₽</div>
+          <a href="https://artnow.ru/avtorskaya-rabota-Molitva-hudozhnik-Makarova-Tatyana-1205845.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 4]</div>
+          <h3>Диптих. Светоносные</h3>
+          <p>Жикле-принт, диптих из двух работ.</p>
+        </div>
+        <div>
+          <div class="price">70 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 5]</div>
+          <h3>Диптих. Фея и зеленый цветок</h3>
+          <p>Жикле-принт, диптих из двух работ.</p>
+        </div>
+        <div>
+          <div class="price">70 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 6]</div>
+          <h3>Диптих. Волга. Лето. Любовь. Принты на холсте</h3>
+          <p>Диптих-принты на холсте.</p>
+        </div>
+        <div>
+          <div class="price">60 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 7]</div>
+          <h3>Лето у реки Сучок. Зелёный цветок</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">40 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 8]</div>
+          <h3>Вдохновение</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">40 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 9]</div>
+          <h3>Лето на Волге</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">40 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 10]</div>
+          <h3>Розовый. Волга. Любовь</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">40 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 11]</div>
+          <h3>Царевна рек</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">35 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 12]</div>
+          <h3>В полёте у звёзд</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">25 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 13]</div>
+          <h3>Африканские мысли</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">25 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 14]</div>
+          <h3>Мысли о мире</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">35 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 15]</div>
+          <h3>Весеннее солнце в феврале. Ангел</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">30 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 16]</div>
+          <h3>Скорая встреча</h3>
+          <p>Жикле-принт с авторской работы.</p>
+        </div>
+        <div>
+          <div class="price">20 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-reprodukcii-kartin-kupit-203-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото принта 17]</div>
+          <h3>Летний вечер. Волшебство</h3>
+          <p>Акварельная бумага, фломастеры, 2025. Печать на холсте или бумаге.</p>
+        </div>
+        <div>
+          <div class="price">20 000 ₽</div>
+          <a href="https://artnow.ru/avtorskaya-rabota-Letniy-vecher-Volshebstvo-hudozhnik-Makarova-Tatyana-1199323.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+    </div>
+    <p class="cat-note" style="margin-top:14px;">Ещё 8 принтов из каталога из 24 — на странице раздела ArtNow.ru; когда пришлёте их названия и фото, я добавлю их сюда же.</p>
+  </section>
+
+  <section id="interior">
+    <h2>Предметы интерьера</h2>
+    <p class="cat-note">4 декоративных работ на ArtNow.ru — все в наличии.</p>
+    <div class="grid-5" id="interior-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото предмета интерьера 1]</div>
+          <h3>Малахит и медь</h3>
+          <p>Холст, авторская техника: флюид-арт, текстурная паста, медная поталь. 2021. 30×20 см.</p>
+        </div>
+        <div>
+          <div class="price">50 000 ₽</div>
+          <a href="https://artnow.ru/avtorskaya-rabota-Malahit-i-med-hudozhnik-Makarova-Tatyana-1205841.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото предмета интерьера 2]</div>
+          <h3>Реки и драконы</h3>
+          <p>Декоративное искусство. 40×40 см.</p>
+        </div>
+        <div>
+          <div class="price">65 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-dekor-interiera-8-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото предмета интерьера 3]</div>
+          <h3>Морские песни</h3>
+          <p>Декоративное искусство. 20×30 см.</p>
+        </div>
+        <div>
+          <div class="price">55 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-dekor-interiera-8-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото предмета интерьера 4]</div>
+          <h3>Праздник</h3>
+          <p>Декоративное искусство. 20×25 см.</p>
+        </div>
+        <div>
+          <div class="price">35 000 ₽</div>
+          <a href="https://artnow.ru/hudozhnik-Makarova-Tatyana-dekor-interiera-8-62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Купить на ArtNow</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photography">
+    <h2>Фотография</h2>
+    <p class="cat-note">Подборка авторских фотографий и фотопринтов по мотивам живописи готовится. Каталог и цены уточняйте у автора.</p>
+    <div class="grid-5" id="photography-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 1]</div>
+          <h3>Фотография / фотопринт — №1</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 2]</div>
+          <h3>Фотография / фотопринт — №2</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 3]</div>
+          <h3>Фотография / фотопринт — №3</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 4]</div>
+          <h3>Фотография / фотопринт — №4</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 5]</div>
+          <h3>Фотография / фотопринт — №5</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 6]</div>
+          <h3>Фотография / фотопринт — №6</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 7]</div>
+          <h3>Фотография / фотопринт — №7</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 8]</div>
+          <h3>Фотография / фотопринт — №8</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 9]</div>
+          <h3>Фотография / фотопринт — №9</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 10]</div>
+          <h3>Фотография / фотопринт — №10</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 11]</div>
+          <h3>Фотография / фотопринт — №11</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 12]</div>
+          <h3>Фотография / фотопринт — №12</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 13]</div>
+          <h3>Фотография / фотопринт — №13</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 14]</div>
+          <h3>Фотография / фотопринт — №14</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото 15]</div>
+          <h3>Фотография / фотопринт — №15</h3>
+          <p>Оформление: печать на бумаге или холсте.</p>
+        </div>
+        <div>
+          <div class="price">По запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Уточнить в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tshirts">
+    <h2>Футболки</h2>
+    <div class="grid-5" id="tshirts-grid">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 1]</div>
+          <h3>Футболка «Классика»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 2]</div>
+          <h3>Футболка «Знак Радости»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 3]</div>
+          <h3>Футболка «Знак Любви»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 4]</div>
+          <h3>Футболка «Символ Света»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 5]</div>
+          <h3>Футболка «Гармония»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 6]</div>
+          <h3>Футболка «Вдохновение»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 7]</div>
+          <h3>Футболка «Солнце»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 8]</div>
+          <h3>Футболка «Горизонт»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 9]</div>
+          <h3>Футболка «Образ №9»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 10]</div>
+          <h3>Футболка «Образ №10»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 11]</div>
+          <h3>Футболка «Образ №11»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 12]</div>
+          <h3>Футболка «Образ №12»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 13]</div>
+          <h3>Футболка «Образ №13»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 14]</div>
+          <h3>Футболка «Образ №14»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото футболки 15]</div>
+          <h3>Футболка «Образ №15»</h3>
+          <p>100% хлопок, авторский принт.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="bags">
+    <h2>Сумки</h2>
+    <p class="cat-note">Пять мотивов бренда в сумкаах: «Классика», «Знак Радости», «Знак Любви», «Символ Света», «Гармония».</p>
+    <div class="grid-5">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото сумки 1]</div>
+          <h3>Сумка «Классика»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото сумки 2]</div>
+          <h3>Сумка «Знак Радости»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото сумки 3]</div>
+          <h3>Сумка «Знак Любви»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото сумки 4]</div>
+          <h3>Сумка «Символ Света»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото сумки 5]</div>
+          <h3>Сумка «Гармония»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scarves">
+    <h2>Платки</h2>
+    <p class="cat-note">Пять мотивов бренда в платоках: «Классика», «Знак Радости», «Знак Любви», «Символ Света», «Гармония».</p>
+    <div class="grid-5">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото платка 1]</div>
+          <h3>Платок «Классика»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото платка 2]</div>
+          <h3>Платок «Знак Радости»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото платка 3]</div>
+          <h3>Платок «Знак Любви»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото платка 4]</div>
+          <h3>Платок «Символ Света»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото платка 5]</div>
+          <h3>Платок «Гармония»</h3>
+          <p>Авторский принт, качественная фурнитура.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="postcards">
+    <h2>Открытки</h2>
+    <p class="cat-note">Пятнадцать открыток с авторскими образами и символами бренда. Печать под заказ — поштучно или наборами.</p>
+    <div class="grid-5">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 1]</div>
+          <h3>Открытка 1</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 2]</div>
+          <h3>Открытка 2</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 3]</div>
+          <h3>Открытка 3</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 4]</div>
+          <h3>Открытка 4</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 5]</div>
+          <h3>Открытка 5</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 6]</div>
+          <h3>Открытка 6</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 7]</div>
+          <h3>Открытка 7</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 8]</div>
+          <h3>Открытка 8</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 9]</div>
+          <h3>Открытка 9</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 10]</div>
+          <h3>Открытка 10</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 11]</div>
+          <h3>Открытка 11</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 12]</div>
+          <h3>Открытка 12</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 13]</div>
+          <h3>Открытка 13</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 14]</div>
+          <h3>Открытка 14</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Открытка 15]</div>
+          <h3>Открытка 15</h3>
+          <p>Авторский дизайн.</p>
+        </div>
+        <div>
+          <div class="price">Печать под заказ</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="glass">
+    <h2>Роспись по стеклу</h2>
+    <p class="cat-note">Ручная авторская роспись по стеклу — вазы и предметы интерьера. Выполняется под заказ.</p>
+    <div class="grid-5">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото росписи 1]</div>
+          <h3>Ваза с росписью 1</h3>
+          <p>Ручная роспись по стеклу. Каждая работа единственная в своём роде.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото росписи 2]</div>
+          <h3>Ваза с росписью 2</h3>
+          <p>Ручная роспись по стеклу. Каждая работа единственная в своём роде.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Фото росписи 3]</div>
+          <h3>Ваза с росписью 3</h3>
+          <p>Ручная роспись по стеклу. Каждая работа единственная в своём роде.</p>
+        </div>
+        <div>
+          <div class="price">Уточнить цену</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="watch">
+    <h2>Смотреть</h2>
+    <p>Выберите удобную площадку для просмотра полного каталога работ, видеообзоров и эскизов:</p>
+    <div class="watch-links">
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet">1. Галерея ВКонтакте</a>
+      <a href="https://artnow.ru/ru/gallery/3/62859.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold">2. Галерея на ArtNow.ru</a>
+      <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-outline">3. Магазин на Ozon (Сайт 3)</a>
+    </div>
+  </section>
+
+  <section id="joy">
+    <h2>Радость</h2>
+    <div class="values-box">
+      <p style="margin:0;">Искусство рождается из состояния светлой радости созидания. В каждом мазке и линии заложен импульс вдохновения, который помогает замедлиться, улыбнуться и увидеть красоту в каждом дне. Радость можно носить с собой и на себе: см. <a href="#tshirts" style="color:var(--scarlet); font-weight:600;">футболки</a>, <a href="#bags" style="color:var(--scarlet); font-weight:600;">сумки</a>, <a href="#scarves" style="color:var(--scarlet); font-weight:600;">платки</a>.</p>
+    </div>
+  </section>
+
+  <section id="love">
+    <h2>Любовь</h2>
+    <div class="values-box">
+      <p style="margin:0;">Любовь к миру, человеку и своему делу — главный фундамент бренда <strong><span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span></strong>. Картины и вещи создаются с теплом, чтобы стать искренним подарком себе и близким.</p>
+      <a href="#postcards" class="btn btn-scarlet" style="margin-top:16px;">Об этом наши открытки</a>
+    </div>
+  </section>
+
+  <section id="letter">
+    <h2>Письмо</h2>
+    <p>Напишите сообщение — задайте вопрос о наличии картин, сумок, платков, открыток и книг, о росписи по стеклу, размерах футболок или заказе индивидуальной работы:</p>
+    <form onsubmit="sendLetter(event)">
+      <input type="text" id="senderName" placeholder="Ваше имя" required>
+      <input type="text" id="senderContact" placeholder="Ваш телефон, email или ссылка на ВК" required>
+      <select id="topic">
+        <option value="Покупка картины">Покупка картины</option>
+        <option value="Покупка книги">Покупка книги</option>
+        <option value="Покупка вазы с росписью">Покупка вазы с росписью</option>
+        <option value="Покупка сумки">Покупка сумки</option>
+        <option value="Покупка платка">Покупка платка</option>
+        <option value="Покупка открыток">Покупка открыток</option>
+        <option value="Покупка росписи по стеклу">Покупка росписи по стеклу</option>
+        <option value="Заказ футболки">Заказ футболки</option>
+        <option value="Сотрудничество / Статьи">Сотрудничество / Статьи</option>
+        <option value="Личное письмо автору">Личное письмо автору</option>
+      </select>
+      <textarea id="messageText" placeholder="Текст вашего письма..." required></textarea>
+      <button type="submit" class="btn btn-scarlet">Отправить письмо</button>
+    </form>
+  </section>
+
+  <section id="coop">
+    <h2>Сотрудничество</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Для дизайнеров интерьера и галерей</h3>
+        <p>Подбор живописи для жилых и общественных пространств, участие в выставках и арт-проектах.</p>
+      </div>
+      <div class="card">
+        <h3>Коллаборации и бренды</h3>
+        <p>Разработка авторских принтов, капсульных коллекций одежды и сувенирной продукции.</p>
+      </div>
+      <div class="card">
+        <h3>Медиа и публикации</h3>
+        <p>Открыты к информационному партнёрству, публикациям в профильных медиа об искусстве и дизайне, а также взаимному продвижению творческих проектов.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <h2>Книги</h2>
+    <p class="cat-note">Более 300 публикаций автора о дизайне, искусстве и рекламе.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 1]</div>
+          <h3>Полное собрание книг Татьяны Макаровой</h3>
+          <p>Монографии, статьи и исследования по дизайну, искусству и рекламе. Полное собрание — по запросу у автора.</p>
+        </div>
+        <div>
+          <div class="price">Заказ — через письмо автору</div>
+          <a href="#letter" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Заказать</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 2]</div>
+          <h3>Медиатехнологии в реализации образовательных программ магистратуры социально-гуманитарного профиля</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — М.: Директ-Медиа, 2020.</p>
+        </div>
+        <div>
+          <div class="price">Книга</div>
+          <a href="https://www.directmedia.ru/book-612126-mediatehnologii-v-realizatsii-obrazovatelnyih-program/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 3]</div>
+          <h3>Роль цвета в современном рекламном образе: семантика и прагматика</h3>
+          <p>Макарова Т.Л., Самсонова Н.Д. — Директ-Медиа, 2022.</p>
+        </div>
+        <div>
+          <div class="price">Книга · В открытом доступе</div>
+          <a href="https://biblioclub.ru/index.php?page=book_red&id=696519" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 4]</div>
+          <h3>Символика и образы орнаментов Армении в дизайне современного костюма</h3>
+          <p>Макарова Т.Л., Адамян М.А. — М.: Директ-Медиа, 2021.</p>
+        </div>
+        <div>
+          <div class="price">Книга</div>
+          <a href="https://www.directmedia.ru/book-683377-simvolika-i-obrazyi-ornamentov-armenii-v-dizayn/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 5]</div>
+          <h3>Готические образы и символы в дизайне современного костюма</h3>
+          <p>Полозок М.А., Макарова Т.Л., Макаров С.Л. — М.: РГУ им. А.Н. Косыгина, 2017.</p>
+        </div>
+        <div>
+          <div class="price">Книга · В открытом доступе</div>
+          <a href="https://rusneb.ru/catalog/000199_000009_009630685/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 6]</div>
+          <h3>Выставки дизайна и рекламы</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — М.: РИО МГУДТ, 2016. 108 с.</p>
+        </div>
+        <div>
+          <div class="price">Книга · В открытом доступе</div>
+          <a href="https://elibrary.ru/item.asp?id=25785230" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 7]</div>
+          <h3>Образ, знак, символ в современной модной иллюстрации</h3>
+          <p>Макарова Т.Л., Гильденштерн С.Ф. — М.: РГУ им. А.Н. Косыгина, 2021. 162 с.</p>
+        </div>
+        <div>
+          <div class="price">Книга · В открытом доступе</div>
+          <a href="https://rusneb.ru/catalog/000199_000009_011086187/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 8]</div>
+          <h3>Новая книга 1</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://www.directmedia.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 9]</div>
+          <h3>Новая книга 2</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://www.directmedia.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 10]</div>
+          <h3>Новая книга 3</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://www.directmedia.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 11]</div>
+          <h3>Новая книга 4</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://www.directmedia.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 12]</div>
+          <h3>Новая книга 5</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://www.directmedia.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:34px;" id="articles">Статьи</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 13]</div>
+          <h3>Модные женские толстовки</h3>
+          <p>Обзор трендов и образов в женских толстовках. — Комсомольская правда.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://www.kp.ru/woman/moda/modnye-zhenskie-tolstovki/" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 14]</div>
+          <h3>Музыка и мода (в печати)</h3>
+          <p>Почему авторский принт превращает обычную футболку в высказывание и талисман.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 15]</div>
+          <h3>Актуальные инструменты PR-программ для продвижения фокусников и иллюзионистов</h3>
+          <p>Подугольникова К.И., Макарова Т.Л. — Реклама. Теория и практика. 2019, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-3bo7.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 16]</div>
+          <h3>Исследование анимационных образов в рекламе</h3>
+          <p>Макарова Т.Л., Гуринович Е.Ю. — Реклама. Теория и практика. 2019, №2.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-de5z.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 17]</div>
+          <h3>Новые технологии и дизайнерские решения на мероприятиях 2015–2016 гг.: выставках, конгрессах, конференциях</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Маркетинговые коммуникации. 2016, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-6brd.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 18]</div>
+          <h3>Выставки литературы, дизайна и рекламы в 2014–2015 гг.: лучшее в дизайне, технологиях и маркетинговых коммуникациях</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Маркетинговые коммуникации. 2015, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://publications.hse.ru/articles/160916685" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 19]</div>
+          <h3>Образ и символ «кошка» в современном дизайне, в рекламе и индустрии моды</h3>
+          <p>Макарова Т.Л. — Реклама. Теория и практика. 2015, №2.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-btfk.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 20]</div>
+          <h3>Выставки дизайна и рекламы в 2014 г.: новые информационные технологии и креативные решения в дизайне, рекламе и сервисе</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Реклама. Теория и практика. 2014, №5.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://publications.hse.ru/articles/136200471" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 21]</div>
+          <h3>Mercedes-Benz Fashion Week Russia и Московская неделя моды — 2014: тенденции и технологии</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Event-маркетинг. 2014, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-wnsp.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 22]</div>
+          <h3>Международная ярмарка интеллектуальной литературы non/fiction: новые технологии и перспективные решения</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Event-маркетинг. 2014, №1.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-bolj.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 23]</div>
+          <h3>Неделя моды Mercedes-Benz Fashion Week Russia 2013: новое в российском дизайне</h3>
+          <p>Макарова Т.Л. — Event-маркетинг. 2013, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-skut.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 24]</div>
+          <h3>Выставка «Дизайн и реклама — 2013»: новые направления, технологии и символы</h3>
+          <p>Макарова Т.Л., Макаров С.Л. — Event-маркетинг. 2013, №3.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-gjbw.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 25]</div>
+          <h3>Сюрреалистические идеи для мероприятий и рекламных кампаний: от фотографий до информационных технологий</h3>
+          <p>Макаров С.Л., Макарова Т.Л. — Event-маркетинг. 2013, №2.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-4m06.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 26]</div>
+          <h3>Неделя моды Mercedes-Benz fashion week Russia сезона весна-лето — 2013: новые образы</h3>
+          <p>Макарова Т.Л. — Event-маркетинг. 2012, №4.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-juub.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 27]</div>
+          <h3>Применение образов и символики сюрреализма в рекламных кампаниях, на выставках, презентациях</h3>
+          <p>Макарова Т.Л. — Event-маркетинг. 2012, №2.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-23s7.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 28]</div>
+          <h3>Перспективные решения в дизайне выставочных проектов: практика эффективного применения</h3>
+          <p>Макарова Т.Л. — Event-маркетинг. 2012, №1.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://grebennikon.ru/article-zavu.html" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 29]</div>
+          <h3>Образы и символы в дизайне современных банкнот Европы</h3>
+          <p>Рыжкова А.Д., Макарова Т.Л. — Вестник славянских культур. 2023, Т. 70.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="http://arxiv.vestnik-sk.ru/russian/archive/2023/tom-70/ryizhkova" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 30]</div>
+          <h3>Детская иллюстрированная книга как источник восприятия реальности: темы, образы, цветовое решение</h3>
+          <p>Лакизенко Е.Д., Макарова Т.Л. — Вестник славянских культур. 2022, Т. 66.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="http://arxiv.vestnik-sk.ru/russian/archive/2022/tom-66/lakizenko" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 31]</div>
+          <h3>Художественные образы в работах Марка Шагала в жанре коллекционного книгоиздания livre d’artiste</h3>
+          <p>Фокеева А.В., Макарова Т.Л. — Вестник славянских культур. 2025, Т. 78.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="http://vestnik-sk.ru/assets/files/tom78/22.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 32]</div>
+          <h3>Геометрические символы в современном дизайне аксессуаров</h3>
+          <p>Андреева А.Е., Макарова Т.Л. — Дизайн и технологии. 2021, №81 (123).</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://elibrary.ru/item.asp?id=47901460" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 33]</div>
+          <h3>Символика в дизайне современного костюма из трикотажных полотен (2014–2018 гг.)</h3>
+          <p>Гладков В.В., Макарова Т.Л. — Дизайн и технологии. 2020, №78 (120).</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://d-and-t.ru/files/journal/78.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 34]</div>
+          <h3>Красный и оранжевый цвета в современном рекламном образе</h3>
+          <p>Самсонова Н.Д., Макарова Т.Л. — Костюмология. 2022, Т. 7, № 1.</p>
+        </div>
+        <div>
+          <div class="price">Статья</div>
+          <a href="https://kostumologiya.ru/PDF/27IVKL122.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 35]</div>
+          <h3>Новая статья 1</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="img-placeholder">[Обложка 36]</div>
+          <h3>Новая статья 2</h3>
+          <p>Готовится к публикации.</p>
+        </div>
+        <div>
+          <div class="price">Скоро</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Открыть</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="masterclasses">
+    <h2>Мастер-классы и лекции</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <h3>Мастер-классы по живописи и флюид-арту</h3>
+          <p>Практика под руководством автора: флюид-арт, символические композиции, работа с текстурной пастой и поталью. Формат — очно в Москве или онлайн.</p>
+        </div>
+        <div>
+          <div class="price">Цена и расписание — по запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Записаться (ВК)</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Лекции и спикер</h3>
+          <p>Доктор искусствоведения, профессор: лекции о дизайне, искусстве и рекламе, организация конференций и экспертных форумов. Заявки на выступления — по почте design.magistr@gmail.com или через ВК.</p>
+        </div>
+        <div>
+          <div class="price">Условия — по запросу</div>
+          <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-scarlet" style="width:100%">Пригласить спикера</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="squirrels">
+    <h2>Белки</h2>
+    <p>Серия работ о белках — скоро на этой странице. Подробности и заказ — в сообществе ВКонтакте.</p>
+  </section>
+
+  <section id="cats">
+    <h2>Коты</h2>
+    <p>Серия работ о котах — скоро на этой странице. Подробности и заказ — в сообществе ВКонтакте.</p>
+  </section>
+
+  <section id="stars">
+    <h2>Звёзды</h2>
+    <p>Серия работ о звёздах — скоро на этой странице. Подробности и заказ — в сообществе ВКонтакте.</p>
+  </section>
+
+  <section id="flowers">
+    <h2>Цветы</h2>
+    <p>Серия работ о цветах — скоро на этой странице. Подробности и заказ — в сообществе ВКонтакте.</p>
+  </section>
+
+  
+
+  <section id="video">
+    <h2>Видео</h2>
+    <p>Видеоролики о работах и процессе создания — скоро на этой странице. Смотрите и подписывайтесь в сообществе ВКонтакте.</p>
+    <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Смотреть в ВК</a>
+  </section>
+
+  <section id="photosessions">
+    <h2>Фотосессии</h2>
+    <p>Фотосессии с работами бренда — скоро на этой странице. Подробности и запись — в сообществе ВКонтакте.</p>
+    <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Записаться через ВК</a>
+  </section>
+
+  <section id="images">
+    <h2>Образы</h2>
+    <p>Серия «Образы» — скоро на этой странице. Подробности и заказ — в сообществе ВКонтакте.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 <span class="brand-arta">АРТА</span><span class="brand-symbol">СИМВОЛ</span>. Все права защищены.</p>
+    <p>Площадки автора: <a href="https://vk.ru/artasymbol11" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="https://artnow.ru/ru/gallery/3/62859.html" target="_blank" rel="noopener noreferrer">ArtNow.ru</a></p>
+  </footer>
+
+<script>
+function sendLetter(event) {
+  event.preventDefault();
+  const name = document.getElementById('senderName').value;
+  alert('Спасибо, ' + name + '! Сейчас откроется страница ВКонтакте автора, чтобы вы могли отправить сообщение напрямую.');
+  window.open('https://vk.ru/artasymbol11', '_blank');
+}
+</script>
+
+</body>
+</html>
