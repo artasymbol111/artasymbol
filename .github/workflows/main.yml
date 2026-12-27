@@ -1,0 +1,539 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АРТАСИМВОЛ — Арт-бренд, картины, одежда, смыслы</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #66666e;
+    --accent: #0077FF;
+    --accent-hover: #005fcc;
+    --gold: #c59d5f;
+    --border: #e6e4dd;
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Навигация */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--gold);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 6px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* Главный баннер */
+  .hero {
+    max-width: 1360px;
+    margin: 32px auto 16px;
+    padding: 56px 24px;
+    background: linear-gradient(135deg, #1f1f24 0%, #2c2a35 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+  }
+
+  .hero p {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    color: #d4d4dc;
+    font-size: 17px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--text);
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--text);
+    color: #ffffff;
+  }
+
+  /* Общие секции */
+  section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 44px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Сетка 5 товаров в ряд (3 ряда = 15 товаров) */
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 1200px) {
+    .grid-5 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .grid-5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid-5 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Обычные сетки для новостей, статей и сотрудничества */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 170px;
+    background: #efede6;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  /* Блок Радость и Любовь */
+  .values-box {
+    background: #fffdf7;
+    border: 1px solid #eadfc8;
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  /* Форма письма автору */
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--surface);
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  /* Подвал */
+  footer {
+    background: #1c1c1e;
+    color: #a1a1aa;
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+
+  footer a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Шапка и меню из 12 разделов -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">АРТА<span>СИМВОЛ</span></a>
+      <nav>
+        <a href="#about">О бренде</a>
+        <a href="#news">Новости</a>
+        <a href="#buy">Купить</a>
+        <a href="#paintings">Картины</a>
+        <a href="#tshirts">Футболки</a>
+        <a href="#watch">Смотреть</a>
+        <a href="#joy">Радость</a>
+        <a href="#love">Любовь</a>
+        <a href="#letter">Письмо автору</a>
+        <a href="#ads">Реклама</a>
+        <a href="#coop">Сотрудничество</a>
+        <a href="#articles">Статьи</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <div class="hero">
+    <h1>АРТАСИМВОЛ</h1>
+    <p>Авторская живопись, символика образов и дизайнерские вещи, наполненные светом, радостью и любовью.</p>
+    <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn">Перейти в галерею ВКонтакте</a>
+  </div>
+
+  <!-- 1. О БРЕНДЕ -->
+  <section id="about">
+    <h2>О бренде</h2>
+    <p><strong>АРТАСИМВОЛ</strong> — творческое пространство и авторский бренд, объединяющий станковую живопись, визуальную символику и предметы гардероба с художественными принтами. Каждая работа создаётся как визуальный знак-оберег, несущий гармонию в интерьер и повседневную жизнь.</p>
+  </section>
+
+  <!-- 2. НОВОСТИ -->
+  <section id="news">
+    <h2>Новости</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <h3>Новая серия живописи</h3>
+          <p>Представлены новые полотна, посвящённые символике света и внутреннего равновесия.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" class="btn btn-outline">Читать в ВК</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Лимитированный выпуск футболок</h3>
+          <p>Авторские принты перенесены на плотный хлопок премиального качества.</p>
+        </div>
+        <a href="#tshirts" class="btn btn-outline">Смотреть коллекцию</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Выставочные проекты</h3>
+          <p>Анонсы ближайших показов, арт-маркетов и творческих встреч с автором.</p>
+        </div>
+        <a href="https://vk.ru" target="_blank" class="btn btn-outline">Подробнее</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. КУПИТЬ -->
+  <section id="buy">
+    <h2>Купить</h2>
+    <p>Приобрести оригинальные картины и дизайнерские футболки можно напрямую у автора через официальную страницу ВКонтакте или оформив запрос на сайте.</p>
+    <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn">Оформить заказ в ВК</a>
+  </section>
+
+  <!-- 4. КАРТИНЫ (5 товаров в 3 ряда = 15 карточек) -->
+  <section id="paintings">
+    <h2>Картины</h2>
+    <div class="grid-5" id="paintings-grid">
+      <!-- Ряд 1 -->
+      <div class="card">
+        <div><div class="img-placeholder">[Фото картины 1]</div><h3>Символ Света</h3><p>Холст, акрил / масло. Авторская работа.</p></div>
+        <div><div class="price">По запросу</div><a href="https://vk.ru" target="_blank" class="btn" style="width:100%">Интересно</a></div>
+      </div>
+      <div class="card">
+        <div><div class="img-placeholder">[Фото картины 2]</div><h3>Гармония Образа</h3><p>Холст, смешанная техника.</p></div>
+        <div><div class="price">По запросу</div><a href="https://vk.ru" target="_blank" class="btn" style="width:100%">Интересно</a></div>
+      </div>
+      <div class="card">
+        <div><div class="img-placeholder">[Фото картины 3]</div><h3>Дыхание Времени</h3><p>Авторская живопись на холсте.</p></div>
+        <div><div class="price">По запросу</div><a href="https://vk.ru" target="_blank" class="btn" style="width:100%">Интересно</a></div>
+      </div>
+      <div class="card">
+        <div><div class="img-placeholder">[Фото картины 4]</div><h3>Золотой Горизонт</h3><p>Холст, авторская техника.</p></div>
+        <div><div class="price">По запросу</div><a href="https://vk.ru" target="_blank" class="btn" style="width:100%">Интересно</a></div>
+      </div>
+      <div class="card">
+        <div><div class="img-placeholder">[Фото картины 5]</div><h3>Тишина Утра</h3><p>Холст, акрил / масло.</p></div>
+        <div><div class="price">По запросу</div><a href="https://vk.ru" target="_blank" class="btn" style="width:100%">Интересно</a></div>
+      </div>
+
+Используйте код с осторожностью.
+[Фото картины 6]Знак ВдохновенияХолст, смешанная техника.
+По запросуИнтересно
+
+
+[Фото картины 7]Мелодия ЦветаАвторская живопись на холсте.
+По запросуИнтересно
+
+
+[Фото картины 8]Путь к СебеХолст, акрил / масло.
+По запросуИнтересно
+
+
+[Фото картины 9]Светлый БерегХолст, авторская техника.
+По запросуИнтересно
+
+
+[Фото картины 10]Ритм ВселеннойХолст, смешанная техника.
+По запросуИнтересно
+[Фото картины 11]Тёплый ВетерАвторская живопись на холсте.
+По запросуИнтересно
+
+
+[Фото картины 12]Солнечный КругХолст, акрил / масло.
+По запросуИнтересно
+
+
+[Фото картины 13]Зеркало ДушиХолст, авторская техника.
+По запросуИнтересно
+
+
+[Фото картины 14]Символ РадостиХолст, смешанная техника.
+По запросуИнтересно
+
+
+[Фото картины 15]Символ ЛюбвиАвторская живопись на холсте.
+По запросуИнтересно
+
+Футболки
+[Фото футболки 1]Футболка «Классика»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 2]Футболка «Знак Радости»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 3]Футболка «Знак Любви»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 4]Футболка «Символ Света»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 5]Футболка «Гармония»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+[Фото футболки 6]Футболка «Вдохновение»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 7]Футболка «Солнце»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 8]Футболка «Горизонт»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 9]Футболка «Образ №9»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 10]Футболка «Образ №10»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+[Фото футболки 11]Футболка «Образ №11»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 12]Футболка «Образ №12»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 13]Футболка «Образ №13»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 14]Футболка «Образ №14»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+
+[Фото футболки 15]Футболка «Образ №15»100% хлопок, авторский принт.
+Уточнить ценуЗаказать
+
+Смотреть
+Выберите удобную площадку для просмотра полного каталога работ, видеообзоров и эскизов:
+1. Галерея ВКонтакте
+2. Онлайн-портфолио (Сайт 2)
+3. Арт-каталог (Сайт 3)
+Радость
+Искусство рождается из состояния светлой радости созидания. В каждом мазке и линии заложен импульс вдохновения, который помогает замедлиться, улыбнуться и увидеть красоту в каждом дне.
+Любовь
+Любовь к миру, человеку и своему делу — главный фундамент бренда АРТАСИМВОЛ. Картины и вещи создаются с теплом, чтобы стать искренним подарком себе и близким.
+Письмо автору
+Напишите сообщение, задайте вопрос о наличии картин, размерах футболок или заказе индивидуальной работы:
+Покупка картины
+Заказ футболки
+Сотрудничество / Реклама
+Личное письмо автору
+
+
+Отправить письмо
+Реклама
+Открыты к информационному партнёрству, публикациям в профильных медиа об искусстве и дизайне, а также взаимному продвижению творческих проектов.
+Сотрудничество
+
+
+Для дизайнеров интерьера и галерей
+Подбор живописи для жилых и общественных пространств, участие в выставках и арт-проектах.
+Коллаборации и бренды
+Разработка авторских принтов, капсульных коллекций одежды и сувенирной продукции.
+Статьи
+
+
+
+Язык символов в современной живописи
+Как цвет, форма и композиция влияют на эмоциональное состояние человека в интерьере.
+Читать статью
+
+
+
+Искусство в повседневном гардеробе
+Почему авторский принт превращает обычную футболку в высказывание и талисман.
+Читать статью
+
+© 2026 АРТАСИМВОЛ. Все права защищены.
+Официальная страница: vk.ru/artasymbol11
+function sendLetter(event) {
+event.preventDefault();
+const name = document.getElementById('senderName').value;
+alert('Спасибо, ' + name + '! Сейчас откроется страница ВКонтакте автора, чтобы вы могли отправить сообщение напрямую.');
+window.open('vk.ru', '_blank');
+}
